@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstBoost – Views & Likes Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --accent: #e040fb;
+    --accent2: #7c4dff;
+    --gold: #ffd740;
+    --text: #f0f0f8;
+    --muted: #888899;
+    --grad: linear-gradient(135deg, #e040fb, #7c4dff);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(224,64,251,0.12);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--grad); color: #fff !important;
+    padding: 10px 22px; border-radius: 30px;
+    font-weight: 600 !important; font-size: 0.85rem !important;
+    transition: opacity 0.3s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated background blobs */
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.18;
+    animation: blobFloat 8s ease-in-out infinite alternate;
+  }
+  .blob1 { width: 500px; height: 500px; background: #e040fb; top: -100px; left: -150px; animation-delay: 0s; }
+  .blob2 { width: 400px; height: 400px; background: #7c4dff; bottom: -80px; right: -100px; animation-delay: 3s; }
+  .blob3 { width: 300px; height: 300px; background: #e040fb; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1.5s; }
+
+  @keyframes blobFloat {
+    0% { transform: scale(1) translate(0,0); }
+    100% { transform: scale(1.1) translate(30px, -30px); }
+  }
+
+  /* Stars */
+  .stars { position: absolute; inset: 0; overflow: hidden; }
+  .star {
+    position: absolute; width: 2px; height: 2px;
+    background: #fff; border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(224,64,251,0.12); border: 1px solid rgba(224,64,251,0.3);
+    padding: 8px 18px; border-radius: 30px;
+    font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    margin-bottom: 28px; letter-spacing: 0.05em;
+    animation: fadeInDown 0.8s ease both;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; background: var(--accent);
+    border-radius: 50%; animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 24px;
+    animation: fadeInDown 0.9s 0.1s ease both;
+  }
+  h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted); max-width: 520px;
+    line-height: 1.7; margin-bottom: 40px;
+    animation: fadeInDown 1s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 70px;
+    animation: fadeInDown 1.1s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--grad); color: #fff;
+    padding: 16px 36px; border-radius: 40px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 0 40px rgba(224,64,251,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(224,64,251,0.5); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+    padding: 16px 36px; border-radius: 40px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--accent); }
+
+  /* REEL ANIMATION */
+  .reel-scene {
+    position: relative; width: 320px; height: 420px;
+    animation: fadeInUp 1.2s 0.4s ease both;
+  }
+  .reel-phone {
+    width: 200px; height: 360px;
+    background: linear-gradient(145deg, #1e1e2e, #2a2a3e);
+    border-radius: 36px; border: 2px solid rgba(255,255,255,0.08);
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+    overflow: hidden;
+  }
+  .reel-screen {
+    position: absolute; inset: 14px;
+    background: linear-gradient(180deg, #1a0a2e 0%, #2d1154 50%, #1a0a2e 100%);
+    border-radius: 24px; overflow: hidden;
+  }
+  .reel-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .reel-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 800; color: #fff;
+    box-shadow: 0 0 20px rgba(224,64,251,0.5);
+  }
+  .reel-username { font-size: 0.7rem; color: rgba(255,255,255,0.7); font-weight: 600; }
+  .reel-bar {
+    width: 80%; height: 3px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; position: relative; overflow: hidden;
+  }
+  .reel-bar-fill {
+    position: absolute; left: 0; top: 0; height: 100%;
+    background: var(--grad); border-radius: 2px;
+    width: 0%; animation: barFill 3s 2s ease forwards infinite;
+  }
+  @keyframes barFill { 0% { width: 0%; } 100% { width: 100%; } }
+
+  /* Floating views counter */
+  .views-bubble {
+    position: absolute;
+    background: rgba(22,22,31,0.95); border: 1px solid rgba(224,64,251,0.4);
+    border-radius: 16px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    animation: floatBubble 4s ease-in-out infinite;
+    white-space: nowrap;
+  }
+  .vb1 { top: 20px; right: 0; animation-delay: 0s; }
+  .vb2 { top: 100px; left: -20px; animation-delay: 1s; }
+  .vb3 { bottom: 80px; right: -10px; animation-delay: 2s; }
+  @keyframes floatBubble {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .vb-icon { font-size: 1.1rem; }
+  .vb-text { font-size: 0.72rem; font-family: 'Syne', sans-serif; font-weight: 700; }
+  .vb-text span { display: block; font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 0.62rem; color: var(--muted); }
+
+  /* Rising numbers animation */
+  .rising-views {
+    position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    pointer-events: none;
+  }
+  .rv-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 0.75rem;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: riseUp 2.5s ease-out infinite;
+  }
+  .rv-num:nth-child(1) { animation-delay: 0s; font-size: 0.65rem; }
+  .rv-num:nth-child(2) { animation-delay: 0.4s; }
+  .rv-num:nth-child(3) { animation-delay: 0.8s; font-size: 0.85rem; }
+  @keyframes riseUp {
+    0% { opacity: 0; transform: translateY(0); }
+    20% { opacity: 1; }
+    80% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-60px); }
+  }
+
+  /* Floating emoji particles */
+  .particle {
+    position: absolute; font-size: 1.2rem;
+    animation: particleFloat linear infinite;
+    opacity: 0;
+  }
+  @keyframes particleFloat {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    10% { opacity: 1; transform: translateY(-20px) scale(1); }
+    90% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-300px) scale(0.8) rotate(360deg); }
+  }
+
+  /* SECTIONS common */
+  section { padding: 100px 20px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--accent); text-transform: uppercase;
+    background: rgba(224,64,251,0.1); border: 1px solid rgba(224,64,251,0.2);
+    padding: 6px 16px; border-radius: 30px; margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 500px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 20px;
+    display: flex; align-items: center; justify-content: center; gap: 0;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    text-align: center; padding: 16px 48px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* PRICES */
+  #prezzi { background: var(--bg); }
+  .prices-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; max-width: 1000px; margin: 60px auto 0;
+  }
+  .price-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 24px; padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--grad); opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .price-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 20px 60px rgba(224,64,251,0.2); }
+  .price-card:hover::before { opacity: 0.04; }
+  .price-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 60px rgba(224,64,251,0.15);
+  }
+  .price-card.special {
+    border-color: var(--gold);
+    box-shadow: 0 0 60px rgba(255,215,64,0.15);
+    background: linear-gradient(145deg, #16161f, #1a1510);
+  }
+  .card-badge {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    padding: 5px 12px; border-radius: 20px;
+    background: var(--grad); color: #fff;
+  }
+  .card-badge.gold-badge {
+    background: linear-gradient(135deg, var(--gold), #ff8f00);
+    color: #000;
+  }
+  .price-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .price-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; color: var(--muted); }
+  .price-amount {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 3rem; line-height: 1;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 4px;
+  }
+  .price-card.special .price-amount {
+    background: linear-gradient(135deg, var(--gold), #ff8f00);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .price-unit { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .price-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.9rem; color: rgba(240,240,248,0.8);
+  }
+  .price-features li .check { color: var(--accent); font-size: 1rem; }
+  .price-card.special .price-features li .check { color: var(--gold); }
+  .price-cta {
+    display: block; margin-top: 28px;
+    background: var(--grad); color: #fff;
+    text-align: center; padding: 14px;
+    border-radius: 16px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .price-card.special .price-cta {
+    background: linear-gradient(135deg, var(--gold), #ff8f00);
+    color: #000;
+  }
+  .price-cta:hover { opacity: 0.85; transform: scale(1.02); }
+
+  /* NEW USER BANNER */
+  .new-user-note {
+    text-align: center; margin-top: 32px;
+    background: rgba(255,215,64,0.06); border: 1px solid rgba(255,215,64,0.2);
+    border-radius: 16px; padding: 20px 30px; max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .new-user-note p { font-size: 0.9rem; color: rgba(240,240,248,0.7); }
+  .new-user-note strong { color: var(--gold); }
+
+  /* CONTACT */
+  #contatto {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    text-align: center;
+  }
+  .contact-card {
+    max-width: 580px; margin: 0 auto;
+    background: var(--card); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 32px; padding: 56px 48px;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::after {
+    content: '';
+    position: absolute; top: -1px; left: 20%; right: 20%;
+    height: 2px; background: var(--grad);
+  }
+  .ig-icon {
+    width: 80px; height: 80px; border-radius: 24px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; margin: 0 auto 24px;
+    box-shadow: 0 16px 40px rgba(220,39,67,0.4);
+    animation: igPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes igPulse {
+    0%,100% { box-shadow: 0 16px 40px rgba(220,39,67,0.4); }
+    50% { box-shadow: 0 16px 60px rgba(220,39,67,0.7); }
+  }
+  .contact-handle {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+  .contact-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+  .ig-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+    color: #fff; padding: 18px 40px; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 8px 40px rgba(220,39,67,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ig-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 50px rgba(220,39,67,0.5); }
+  .response-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px; font-size: 0.8rem; color: #4caf50;
+    background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.2);
+    padding: 6px 16px; border-radius: 20px;
+  }
+  .response-badge::before { content: '●'; font-size: 0.6rem; animation: pulse 1.5s infinite; }
+
+  /* PAYMENTS */
+  #pagamento { background: var(--bg); text-align: center; }
+  .pay-grid {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; flex-wrap: wrap; margin-top: 48px;
+  }
+  .pay-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; padding: 28px 36px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer; min-width: 160px;
+  }
+  .pay-card:hover { transform: translateY(-6px); border-color: rgba(224,64,251,0.4); }
+  .pay-logo { font-size: 2.8rem; }
+  .pay-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .pay-safe {
+    margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .pay-safe span { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    text-align: center; padding: 40px 20px;
+  }
+  footer .logo { font-size: 1.3rem; display: inline-block; margin-bottom: 12px; }
+  footer p { color: var(--muted); font-size: 0.82rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* Scroll-reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    nav ul { display: none; }
+    .stat-item { padding: 12px 24px; }
+    .contact-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">InstBoost</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#prezzi">Prezzi</a></li>
+    <li><a href="#contatto">Contatto</a></li>
+    <li><a href="#pagamento">Pagamento</a></li>
+    <li><a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="nav-cta">Ordina ora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="stars" id="stars"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="hero-badge"><div class="dot"></div> Servizio Premium Instagram</div>
+  <h1>Fai <span>esplodere</span><br>le tue Views</h1>
+  <p class="hero-sub">Potenzia i tuoi Reel con views e like reali, consegna rapida e prezzi imbattibili. Il tuo profilo, la nostra missione.</p>
+
+  <div class="hero-btns">
+    <a href="#prezzi" class="btn-primary">✦ Vedi i Prezzi</a>
+    <a href="#contatto" class="btn-outline">Contattaci →</a>
+  </div>
+
+  <!-- REEL ANIMATION -->
+  <div class="reel-scene" id="reelScene">
+    <!-- floating particles -->
+    <div class="views-bubble vb1">
+      <span class="vb-icon">👁️</span>
+      <div class="vb-text">+2.5K Views<span>appena ora</span></div>
+    </div>
+    <div class="views-bubble vb2">
+      <span class="vb-icon">❤️</span>
+      <div class="vb-text">+100 Likes<span>in 2 minuti</span></div>
+    </div>
+    <div class="views-bubble vb3">
+      <span class="vb-icon">🚀</span>
+      <div class="vb-text">Consegna Rapida<span>istantanea</span></div>
+    </div>
+
+    <div class="reel-phone">
+      <div class="reel-screen">
+        <div class="reel-content">
+          <div class="reel-avatar">▶</div>
+          <div class="reel-username">@il_tuo_profilo</div>
+          <div class="reel-bar"><div class="reel-bar-fill"></div></div>
+        </div>
+        <!-- Rising view numbers -->
+        <div class="rising-views" id="risingViews">
+          <div class="rv-num">+500</div>
+          <div class="rv-num">+1.2K</div>
+          <div class="rv-num">+2.5K 👁️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" data-target="5000">0</div>
+    <div class="stat-label">Views Consegnate</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="200">0</div>
+    <div class="stat-label">Clienti Soddisfatti</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="99">0</div>
+    <div class="stat-label">% Tasso Soddisfazione</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Supporto Disponibile</div>
+  </div>
+</div>
+
+<!-- PREZZI -->
+<section id="prezzi">
+  <div style="text-align:center">
+    <div class="section-tag reveal">💎 I Nostri Pacchetti</div>
+    <h2 class="section-title reveal">Prezzi Chiari,<br>Risultati Veri</h2>
+    <p class="section-sub reveal" style="margin: 0 auto">Scegli il pacchetto perfetto per te. Consegna rapida garantita su ogni ordine.</p>
+  </div>
+
+  <div class="prices-grid">
+    <!-- 1000 views -->
+    <div class="price-card reveal">
+      <div class="price-icon">👁️</div>
+      <div class="price-name">Starter Views</div>
+      <div class="price-amount">€0,50</div>
+      <div class="price-unit">per 1.000 Views</div>
+      <ul class="price-features">
+        <li><span class="check">✦</span> 1.000 Views Instagram</li>
+        <li><span class="check">✦</span> Consegna entro 1h</li>
+        <li><span class="check">✦</span> Sicuro al 100%</li>
+      </ul>
+      <a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="price-cta">Ordina ora</a>
+    </div>
+
+    <!-- 2000 views -->
+    <div class="price-card featured reveal">
+      <div class="card-badge">🔥 Popolare</div>
+      <div class="price-icon">🚀</div>
+      <div class="price-name">Growth Views</div>
+      <div class="price-amount">€1,25</div>
+      <div class="price-unit">per 2.000 Views</div>
+      <ul class="price-features">
+        <li><span class="check">✦</span> 2.000 Views Instagram</li>
+        <li><span class="check">✦</span> Consegna prioritaria</li>
+        <li><span class="check">✦</span> Sicuro al 100%</li>
+        <li><span class="check">✦</span> Migliore per la visibilità</li>
+      </ul>
+      <a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="price-cta">Ordina ora</a>
+    </div>
+
+    <!-- 100 likes -->
+    <div class="price-card reveal">
+      <div class="price-icon">❤️</div>
+      <div class="price-name">Like Boost</div>
+      <div class="price-amount">€0,50</div>
+      <div class="price-unit">per 100 Like</div>
+      <ul class="price-features">
+        <li><span class="check">✦</span> 100 Like Instagram</li>
+        <li><span class="check">✦</span> Profili reali</li>
+        <li><span class="check">✦</span> Consegna rapida</li>
+      </ul>
+      <a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="price-cta">Ordina ora</a>
+    </div>
+  </div>
+
+  <!-- OFFERTA SPECIALE -->
+  <div style="max-width:1000px;margin:24px auto 0;">
+    <div class="price-card special reveal" style="max-width:460px;margin:0 auto;">
+      <div class="card-badge gold-badge">⭐ Nuovi Utenti</div>
+      <div class="price-icon">🎁</div>
+      <div class="price-name">Offerta Speciale</div>
+      <div class="price-amount">€1,00</div>
+      <div class="price-unit">per 2.550 Views – solo al primo ordine!</div>
+      <ul class="price-features">
+        <li><span class="check">✦</span> 2.550 Views (invece di €1,25)</li>
+        <li><span class="check">✦</span> Solo per nuovi clienti</li>
+        <li><span class="check">✦</span> Risparmia il 20%</li>
+        <li><span class="check">✦</span> Offerta a tempo limitato</li>
+      </ul>
+      <a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="price-cta">Richiedi offerta</a>
+    </div>
+  </div>
+
+  <div class="new-user-note reveal">
+    <p>🎉 <strong>Sei nuovo?</strong> Menziona questa offerta su Instagram per ricevere <strong>2.550 Views a soli €1,00</strong> invece di €1,25. Disponibile solo al primo ordine!</p>
+  </div>
+</section>
+
+<!-- CONTATTO -->
+<section id="contatto">
+  <div class="contact-card reveal">
+    <div class="ig-icon">📸</div>
+    <h2 class="section-title contact-handle">@ad_am__10_</h2>
+    <p class="contact-desc">Scrivimi su Instagram per ordinare il tuo pacchetto o per qualsiasi domanda. Rispondo subito, sette giorni su sette! 💬</p>
+    <a href="https://www.instagram.com/ad_am__10_/" target="_blank" class="ig-btn">
+      📲 Contattami su Instagram
+    </a>
+    <div><div class="response-badge">Risposta immediata garantita</div></div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="pagamento">
+  <div class="section-tag reveal">💳 Metodi di Pagamento</div>
+  <h2 class="section-title reveal">Paga come vuoi</h2>
+  <p class="section-sub reveal" style="margin:0 auto;text-align:center">Tutti i metodi più sicuri e diffusi, accettati senza problemi.</p>
+
+  <div class="pay-grid">
+    <div class="pay-card reveal">
+      <div class="pay-logo">🅿️</div>
+      <div class="pay-name">PayPal</div>
+    </div>
+    <div class="pay-card reveal">
+      <div class="pay-logo" style="font-size:2rem; font-family:'Syne',sans-serif; font-weight:800; background: linear-gradient(135deg,#eb001b,#f79e1b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">MC</div>
+      <div class="pay-name">Mastercard</div>
+    </div>
+    <div class="pay-card reveal">
+      <div class="pay-logo" style="font-size:1.6rem; font-family:'Syne',sans-serif; font-weight:900; color:#1a1f71; background: #f0f0f8; border-radius:8px; padding:6px 10px;">VISA</div>
+      <div class="pay-name">Visa</div>
+    </div>
+  </div>
+
+  <div class="pay-safe reveal">
+    <span>🔒</span> Tutti i pagamenti sono sicuri e protetti
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">InstBoost</div>
+  <p>© 2025 InstBoost. Servizio di promozione Instagram.</p>
+  <p style="margin-top:8px">Contatto: <a href="https://www.instagram.com/ad_am__10_/" target="_blank" style="color:var(--accent);text-decoration:none">@ad_am__10_</a></p>
+</footer>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;opacity:${Math.random()*0.6+0.1}`;
+  starsEl.appendChild(s);
+}
+
+// Floating emoji particles
+const emojis = ['👁️','❤️','🚀','✨','💫','⭐'];
+const scene = document.getElementById('reelScene');
+function spawnParticle(){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.cssText = `left:${20+Math.random()*60}%;bottom:${30+Math.random()*20}%;animation-duration:${3+Math.random()*3}s;animation-delay:0s`;
+  scene.appendChild(p);
+  setTimeout(()=>p.remove(), 6000);
+}
+setInterval(spawnParticle, 800);
+
+// Counter animation
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target = +el.dataset.target;
+    const suffix = el.textContent.includes('%') ? '%' : '+';
+    let start=0;
+    const step = target/80;
+    const timer = setInterval(()=>{
+      start+=step;
+      if(start>=target){ start=target; clearInterval(timer); }
+      el.textContent = Math.floor(start) + (target===99?'%':'+');
+    },20);
+  });
+}
+
+// Scroll reveal + counter trigger
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Counter trigger on stats bar
+const statsObs = new IntersectionObserver((entries)=>{
+  if(entries[0].isIntersecting){ animateCounters(); statsObs.disconnect(); }
+},{threshold:0.5});
+statsObs.observe(document.querySelector('.stats-bar'));
+</script>
+</body>
+</html>
